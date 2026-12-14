@@ -37,8 +37,9 @@ and must be treated as experimental.
 Exact upstream sources and observed hashes are recorded in
 [DEPENDENCIES.md](docs/DEPENDENCIES.md). The workflows still require the user
 to obtain the model files under the applicable licenses. The KJNodes revision
-is not yet pinned, the filtered Acc8 benchmark LoRA is intentionally omitted,
-and this package has not been independently validated in a clean runtime.
+is pinned by source match, the filtered Acc8 benchmark LoRA is intentionally
+omitted, and this package has not been independently validated in a clean
+runtime.
 See [installation](docs/INSTALL.md) for the setup and release gates.
 The standalone CPU/schema validation sequence is in
 [VALIDATION.md](docs/VALIDATION.md).
@@ -57,6 +58,13 @@ The RTX 3080 measurements and limitations are summarized in
 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md). The source configuration is the
 validated production workflow `minimax-h3-tiny-steppe-cinematic`, revision
 `r20261213T165546-b667af67bd`; the standard Tiny workflow was not modified.
+
+## Showcase
+
+The approved sanitized V2 showcase is
+[`H3-Steppe-RTX3080-Benchmark.mp4`](showcase/H3-Steppe-RTX3080-Benchmark.mp4).
+It is a 2048x1152, 107-frame, 24 FPS H.264/AAC export. Its SHA-256 is
+`c5617e3823463de276af153b102f70ab4438fbd615f2f5b30792158727d55681`.
 
 ## License
 
