@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "document": {
+    "119": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "120": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "121": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "200",
+          1
+        ],
+        "vae": [
+          "120",
+          0
+        ]
+      }
+    },
+    "122": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "202",
+          0
+        ],
+        "vae": [
+          "119",
+          0
+        ]
+      }
+    },
+    "123": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "124": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "denoise": 1.0,
+        "model": [
+          "95",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": [
+          "142",
+          0
+        ]
+      }
+    },
+    "125": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "guider": [
+          "126",
+          0
+        ],
+        "latent_image": [
+          "136",
+          1
+        ],
+        "noise": [
+          "129",
+          0
+        ],
+        "sampler": [
+          "123",
+          0
+        ],
+        "sigmas": [
+          "124",
+          0
+        ]
+      }
+    },
+    "126": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "conditioning": [
+          "136",
+          0
+        ],
+        "model": [
+          "141",
+          0
+        ]
+      }
+    },
+    "127": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_w4a8_mixed.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "128": {
+      "class_type": "ClipProjApply",
+      "inputs": {
+        "clip": [
+          "148",
+          0
+        ],
+        "projection": "mmh3-4b-ClipProj-v3.1.safetensors"
+      }
+    },
+    "129": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 9000284
+      }
+    },
+    "130": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "audio": [
+          "121",
+          0
+        ],
+        "bit_depth": 8,
+        "fps": 24,
+        "images": [
+          "122",
+          0
+        ]
+      }
+    },
+    "131": {
+      "class_type": "ComfyMathExpression",
+      "inputs": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+        "values.a": [
+          "132",
+          0
+        ]
+      }
+    },
+    "132": {
+      "class_type": "PrimitiveFloat",
+      "inputs": {
+        "value": 15
+      }
+    },
+    "136": {
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "inputs": {
+        "audio_vae": [
+          "120",
+          0
+        ],
+        "clip": [
+          "128",
+          0
+        ],
+        "height": 960,
+        "length": [
+          "131",
+          1
+        ],
+        "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] One continuous photorealistic handheld street interview outside a convenience store. Start exactly from <Picture 1>, preserving the woman's identity. The camera slowly zooms in with small amplitude during the man's first response, settling when he finishes speaking. No cuts. The woman (S2), visible in the reference framing, holds a black handheld microphone and asks casually: <d>[English] What's the worst thing somebody's ever said about you?</d> The off-camera man (S1), with a dry matter-of-fact American voice, answers: <d>[English] My own mama said I look like a shovel.</d> The woman (S2) asks: <d>[English] What'd you say back?</d> The off-camera man (S1) answers: <d>[English] Nothing. She was using me to dig a hole.</d> The woman reacts with a tiny amused smirk. Natural turn-taking, accurate lip sync, no overlapping speech, no cuts, no subtitles, no music.\n\noverall_soundscape: Low outdoor traffic and light breeze under natural close-microphone dialogue.\n\nnon_diegetic_music: N/A",
+        "ref_image_size": "match",
+        "ref_images.ref_image_0": [
+          "8",
+          0
+        ],
+        "vae": [
+          "119",
+          0
+        ],
+        "width": 544
+      }
+    },
+    "141": {
+      "class_type": "ComfySwitchNode",
+      "inputs": {
+        "on_false": [
+          "95",
+          0
+        ],
+        "on_true": [
+          "95",
+          0
+        ],
+        "switch": [
+          "146",
+          0
+        ]
+      }
+    },
+    "142": {
+      "class_type": "ComfySwitchNode",
+      "inputs": {
+        "on_false": [
+          "144",
+          0
+        ],
+        "on_true": [
+          "144",
+          0
+        ],
+        "switch": [
+          "146",
+          0
+        ]
+      }
+    },
+    "144": {
+      "class_type": "PrimitiveInt",
+      "inputs": {
+        "value": 2
+      }
+    },
+    "146": {
+      "class_type": "PrimitiveBoolean",
+      "inputs": {
+        "value": false
+      }
+    },
+    "148": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "device": "default",
+        "type": "krea2"
+      }
+    },
+    "200": {
+      "class_type": "LTXVSeparateAVLatent",
+      "inputs": {
+        "av_latent": [
+          "125",
+          0
+        ]
+      }
+    },
+    "201": {
+      "class_type": "SteppeLoadUpscaler",
+      "inputs": {
+        "compile": false,
+        "dtype": "auto",
+        "h3_tiling": "auto",
+        "model_name": "steppe_h3_video_259M_4step.safetensors"
+      }
+    },
+    "202": {
+      "class_type": "SteppeUpscaleLatent",
+      "inputs": {
+        "guidance": 1,
+        "hff": -1,
+        "latent": [
+          "200",
+          0
+        ],
+        "seed": 9000284,
+        "spatial": true,
+        "steps": 1,
+        "temporal": false,
+        "upscaler": [
+          "201",
+          0
+        ]
+      }
+    },
+    "5": {
+      "class_type": "MiniMaxH3SigmaShift",
+      "inputs": {
+        "model": [
+          "127",
+          0
+        ],
+        "shift_audio": 3,
+        "shift_video": 12
+      }
+    },
+    "8": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "reference_image.png"
+      }
+    },
+    "92": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "codec": "auto",
+        "filename_prefix": "abusive_labs/h3_tiny_steppe",
+        "format": "auto",
+        "video": [
+          "130",
+          0
+        ]
+      }
+    },
+    "94": {
+      "class_type": "PathchSageAttentionKJ",
+      "inputs": {
+        "allow_compile": false,
+        "model": [
+          "5",
+          0
+        ],
+        "sage_attention": "auto"
+      }
+    },
+    "95": {
+      "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+      "inputs": {
+        "model": [
+          "94",
+          0
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "workflow": "Abusive Labs H3 Tiny + Steppe",
+    "h3_steps": 2,
+    "steppe_steps": 1,
+    "source_revision": "r20261213T165546-b667af67bd",
+    "private_paths_removed": true
+  }
+}

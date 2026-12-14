@@ -1,0 +1,1526 @@
+{
+  "last_node_id": 202,
+  "last_link_id": 35,
+  "nodes": [
+    {
+      "id": 119,
+      "type": "VAELoader",
+      "pos": [
+        1900,
+        2600
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 119,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ]
+    },
+    {
+      "id": 120,
+      "type": "VAELoader",
+      "pos": [
+        80,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 120,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 121,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        340,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 121,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "*",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "*",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 122,
+      "type": "VAEDecode",
+      "pos": [
+        600,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 122,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "*",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 123,
+      "type": "KSamplerSelect",
+      "pos": [
+        860,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 123,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "res_multistep"
+      ]
+    },
+    {
+      "id": 124,
+      "type": "BasicScheduler",
+      "pos": [
+        1120,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 124,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "denoise",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "model",
+          "type": "*",
+          "link": 5
+        },
+        {
+          "name": "scheduler",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "*",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        1.0,
+        "simple"
+      ]
+    },
+    {
+      "id": 125,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1380,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 125,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "guider",
+          "type": "*",
+          "link": 7
+        },
+        {
+          "name": "latent_image",
+          "type": "*",
+          "link": 8
+        },
+        {
+          "name": "noise",
+          "type": "*",
+          "link": 9
+        },
+        {
+          "name": "sampler",
+          "type": "*",
+          "link": 10
+        },
+        {
+          "name": "sigmas",
+          "type": "*",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 126,
+      "type": "BasicGuider",
+      "pos": [
+        1640,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 126,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "*",
+          "link": 12
+        },
+        {
+          "name": "model",
+          "type": "*",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 127,
+      "type": "UNETLoader",
+      "pos": [
+        1900,
+        2780
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 127,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_w4a8_mixed.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 128,
+      "type": "ClipProjApply",
+      "pos": [
+        80,
+        2960
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 128,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "*",
+          "link": 14
+        },
+        {
+          "name": "projection",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "mmh3-4b-ClipProj-v3.1.safetensors"
+      ]
+    },
+    {
+      "id": 129,
+      "type": "RandomNoise",
+      "pos": [
+        340,
+        2960
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 129,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        9000284
+      ]
+    },
+    {
+      "id": 130,
+      "type": "CreateVideo",
+      "pos": [
+        600,
+        2960
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 130,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "*",
+          "link": 15
+        },
+        {
+          "name": "bit_depth",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "fps",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "*",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        8,
+        24
+      ]
+    },
+    {
+      "id": 131,
+      "type": "ComfyMathExpression",
+      "pos": [
+        860,
+        2960
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 131,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "expression",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "values.a",
+          "type": "*",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      ]
+    },
+    {
+      "id": 132,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1120,
+        2960
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 132,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        15
+      ]
+    },
+    {
+      "id": 136,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        80,
+        3140
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 136,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio_vae",
+          "type": "*",
+          "link": 18
+        },
+        {
+          "name": "clip",
+          "type": "*",
+          "link": 19
+        },
+        {
+          "name": "height",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "length",
+          "type": "*",
+          "link": 20
+        },
+        {
+          "name": "prompt",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "ref_image_size",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "*",
+          "link": 21
+        },
+        {
+          "name": "vae",
+          "type": "*",
+          "link": 22
+        },
+        {
+          "name": "width",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        960,
+        "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] One continuous photorealistic handheld street interview outside a convenience store. Start exactly from <Picture 1>, preserving the woman's identity. The camera slowly zooms in with small amplitude during the man's first response, settling when he finishes speaking. No cuts. The woman (S2), visible in the reference framing, holds a black handheld microphone and asks casually: <d>[English] What's the worst thing somebody's ever said about you?</d> The off-camera man (S1), with a dry matter-of-fact American voice, answers: <d>[English] My own mama said I look like a shovel.</d> The woman (S2) asks: <d>[English] What'd you say back?</d> The off-camera man (S1) answers: <d>[English] Nothing. She was using me to dig a hole.</d> The woman reacts with a tiny amused smirk. Natural turn-taking, accurate lip sync, no overlapping speech, no cuts, no subtitles, no music.\n\noverall_soundscape: Low outdoor traffic and light breeze under natural close-microphone dialogue.\n\nnon_diegetic_music: N/A",
+        "match",
+        544
+      ]
+    },
+    {
+      "id": 141,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1380,
+        3140
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 141,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "*",
+          "link": 23
+        },
+        {
+          "name": "on_true",
+          "type": "*",
+          "link": 24
+        },
+        {
+          "name": "switch",
+          "type": "*",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 142,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1640,
+        3140
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 142,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "*",
+          "link": 26
+        },
+        {
+          "name": "on_true",
+          "type": "*",
+          "link": 27
+        },
+        {
+          "name": "switch",
+          "type": "*",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 144,
+      "type": "PrimitiveInt",
+      "pos": [
+        80,
+        3320
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 144,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            26,
+            27
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        2
+      ]
+    },
+    {
+      "id": 146,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        600,
+        3320
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 146,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            25,
+            28
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 148,
+      "type": "CLIPLoader",
+      "pos": [
+        1120,
+        3320
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 148,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "default",
+        "krea2"
+      ]
+    },
+    {
+      "id": 200,
+      "type": "LTXVSeparateAVLatent",
+      "pos": [
+        80,
+        4580
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 200,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "av_latent",
+          "type": "*",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 201,
+      "type": "SteppeLoadUpscaler",
+      "pos": [
+        340,
+        4580
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 201,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "compile",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "dtype",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "h3_tiling",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "model_name",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        false,
+        "auto",
+        "auto",
+        "steppe_h3_video_259M_4step.safetensors"
+      ]
+    },
+    {
+      "id": 202,
+      "type": "SteppeUpscaleLatent",
+      "pos": [
+        600,
+        4580
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 202,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "guidance",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "hff",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "type": "*",
+          "link": 30
+        },
+        {
+          "name": "seed",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "spatial",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "temporal",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "upscaler",
+          "type": "*",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        1,
+        -1,
+        9000284,
+        true,
+        1,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        1380,
+        80
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "*",
+          "link": 32
+        },
+        {
+          "name": "shift_audio",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "shift_video",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        3,
+        12
+      ]
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        80,
+        260
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "reference_image.png"
+      ]
+    },
+    {
+      "id": 92,
+      "type": "SaveVideo",
+      "pos": [
+        1120,
+        2060
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 92,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "codec",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "filename_prefix",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "format",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "video",
+          "type": "*",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "auto",
+        "abusive_labs/h3_tiny_steppe",
+        "auto"
+      ]
+    },
+    {
+      "id": 94,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        1640,
+        2060
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 94,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "allow_compile",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "model",
+          "type": "*",
+          "link": 34
+        },
+        {
+          "name": "sage_attention",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        false,
+        "auto"
+      ]
+    },
+    {
+      "id": 95,
+      "type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+      "pos": [
+        1900,
+        2060
+      ],
+      "size": [
+        220,
+        120
+      ],
+      "flags": {},
+      "order": 95,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "*",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            5,
+            23,
+            24
+          ]
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      200,
+      1,
+      121,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      2,
+      120,
+      0,
+      121,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      3,
+      202,
+      0,
+      122,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      4,
+      119,
+      0,
+      122,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      5,
+      95,
+      0,
+      124,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      6,
+      142,
+      0,
+      124,
+      3,
+      "*",
+      "*"
+    ],
+    [
+      7,
+      126,
+      0,
+      125,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      8,
+      136,
+      1,
+      125,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      9,
+      129,
+      0,
+      125,
+      2,
+      "*",
+      "*"
+    ],
+    [
+      10,
+      123,
+      0,
+      125,
+      3,
+      "*",
+      "*"
+    ],
+    [
+      11,
+      124,
+      0,
+      125,
+      4,
+      "*",
+      "*"
+    ],
+    [
+      12,
+      136,
+      0,
+      126,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      13,
+      141,
+      0,
+      126,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      14,
+      148,
+      0,
+      128,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      15,
+      121,
+      0,
+      130,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      16,
+      122,
+      0,
+      130,
+      3,
+      "*",
+      "*"
+    ],
+    [
+      17,
+      132,
+      0,
+      131,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      18,
+      120,
+      0,
+      136,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      19,
+      128,
+      0,
+      136,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      20,
+      131,
+      1,
+      136,
+      3,
+      "*",
+      "*"
+    ],
+    [
+      21,
+      8,
+      0,
+      136,
+      6,
+      "*",
+      "*"
+    ],
+    [
+      22,
+      119,
+      0,
+      136,
+      7,
+      "*",
+      "*"
+    ],
+    [
+      23,
+      95,
+      0,
+      141,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      24,
+      95,
+      0,
+      141,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      25,
+      146,
+      0,
+      141,
+      2,
+      "*",
+      "*"
+    ],
+    [
+      26,
+      144,
+      0,
+      142,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      27,
+      144,
+      0,
+      142,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      28,
+      146,
+      0,
+      142,
+      2,
+      "*",
+      "*"
+    ],
+    [
+      29,
+      125,
+      0,
+      200,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      30,
+      200,
+      0,
+      202,
+      2,
+      "*",
+      "*"
+    ],
+    [
+      31,
+      201,
+      0,
+      202,
+      7,
+      "*",
+      "*"
+    ],
+    [
+      32,
+      127,
+      0,
+      5,
+      0,
+      "*",
+      "*"
+    ],
+    [
+      33,
+      130,
+      0,
+      92,
+      3,
+      "*",
+      "*"
+    ],
+    [
+      34,
+      5,
+      0,
+      94,
+      1,
+      "*",
+      "*"
+    ],
+    [
+      35,
+      94,
+      0,
+      95,
+      0,
+      "*",
+      "*"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}
