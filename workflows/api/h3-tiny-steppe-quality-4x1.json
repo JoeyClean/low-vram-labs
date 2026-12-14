@@ -327,6 +327,9 @@
     "h3_steps": 4,
     "steppe_steps": 1,
     "source_revision": "r20261213T165546-b667af67bd",
+    "configuration_label": "recommended_4x1",
+    "steppe_temporal": false,
+    "benchmark_equivalence": "historical_4x1_receipts_only",
     "private_paths_removed": true
   }
 }

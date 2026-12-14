@@ -1,15 +1,19 @@
 # Third-party notices
 
-The repository's original documentation and export tooling are MIT-licensed.
-The workflows reference third-party ComfyUI nodes and model files; those
-components are not relicensed by this repository.
+The workflow exports, documentation, and release tooling in this repository
+are MIT-licensed under [`LICENSE`](LICENSE). Third-party nodes and model files
+are not relicensed by this repository.
 
-- [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) is MIT-licensed.
-- The H3 video Steppe checkpoint is distributed under the [MiniMax H3 Community License](https://huggingface.co/TensorForger/Steppe-H3-Video/blob/main/LICENSE).
-- MiniMax H3 checkpoints and related assets retain the licenses and distribution
-  terms of their original publishers. Download them only from authorized sources.
-- The official MiniMax H3 license currently excludes the United States, European
-  Union, United Kingdom, and South Korea from its applicable territory. See the
-  [official license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)
-  and [license request form](https://platform.minimax.io/h3-license).
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) is Apache-2.0.
+- [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) is MIT.
+- [ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj) is MIT.
+- [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) is GPL-3.0.
+- The H3 Tiny derivative, H3 video/audio VAEs, and H3 Steppe checkpoint retain
+  MiniMax H3 Community License terms and any upstream derivative terms.
+- Qwen3-VL is distributed under Apache-2.0 terms; its ComfyUI repackaging and
+  the selected file are documented in [`DEPENDENCIES.md`](docs/DEPENDENCIES.md).
 
+Obtain model files only from authorized sources. Individual operator
+authorization does not automatically grant downstream users redistribution
+rights. The private licensing assessment is kept outside the public release
+package.

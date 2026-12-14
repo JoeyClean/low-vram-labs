@@ -30,6 +30,9 @@ def sanitize(api: dict, h3_steps: int, steppe_steps: int) -> dict:
             "h3_steps": h3_steps,
             "steppe_steps": steppe_steps,
             "source_revision": "r20261213T165546-b667af67bd",
+            "configuration_label": "recommended_4x1" if h3_steps == 4 else "experimental_2x1",
+            "steppe_temporal": False,
+            "benchmark_equivalence": "historical_4x1_or_2x1_receipts_only",
             "private_paths_removed": True,
         },
     }

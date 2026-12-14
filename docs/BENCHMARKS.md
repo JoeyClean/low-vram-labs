@@ -1,56 +1,55 @@
 # Benchmark evidence
 
-## Hardware and controls
+These measurements are historical evidence from the private December 13
+production environment. They are not independent validation of this public
+repository. No benchmark media or weights are included.
 
-- GPU: NVIDIA GeForce RTX 3080 10 GB
-- System RAM: 64 GB
-- Frame rate: 24 FPS
-- Clip length: 107 frames (about 4.46 seconds)
-- H3 checkpoint: Tiny W4A8
-- H3 sampler: `res_multistep`, `simple`
-- Steppe: H3 259M four-step checkpoint, spatial 2x, temporal disabled
-- Video VAE: INT8 ConvRot
-- Exported workflows: no LoRA
-- Important cohort distinction: the reduced-step timing rows below came from
-  the later journal extension with the filtered Acc8 LoRA at strength 1.0;
-  they are not matched no-LoRA measurements of these public exports.
+## Reference controls
 
-## Measured results
+- RTX 3080 10 GB, 64 GB system RAM
+- 107 frames at 24 FPS, 544x960 base and 1088x1920 Steppe output
+- H3 Tiny W4A8, `res_multistep` / `simple`
+- INT8 ConvRot video VAE and FP32 audio VAE
+- Spatial Steppe only; temporal upscale disabled
 
-The strongest matched short-clip evidence is from the December 13 production
-Tiny + Steppe journal. Active wall time excludes queue waiting.
+## Configuration reconciliation
 
-| Scene / configuration | Base → output | H3/Steppe | Wall time | H3 | Steppe | VAE | Peak VRAM |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Walking | 544x960 → 1088x1920 | 2/1 | 86.40 s | 24.91 s | 4.26 s | 34.12 s | 9,561 MiB ladder peak |
-| Walking | 544x960 → 1088x1920 | 4/1 | 107.25 s | 47.51 s | 4.45 s | 34.27 s | 9,561 MiB ladder peak |
-| Water | 544x960 → 1088x1920 | 2/1 | 106.66 s | 26.56 s | 5.44 s | 43.36 s | 9,543 MiB |
-| Water | 544x960 → 1088x1920 | 4/1 | 132.94 s | 51.24 s | 5.54 s | 43.30 s | 9,543 MiB |
-| Grinder | 544x960 → 1088x1920 | 2/1 | 104.29 s | 30.79 s | 5.72 s | 43.56 s | 9,543 MiB |
-| Grinder | 544x960 → 1088x1920 | 4/1 | 136.52 s | 61.41 s | 5.60 s | 44.31 s | 9,543 MiB |
+The public recommended workflow is **4 H3 steps + 1 Steppe step (4/1)**.
+The experimental workflow is **2 H3 steps + 1 Steppe step (2/1)**.
 
-The measured 2/1 walking run was 32.5% faster than the measured 4/4 walking
-control. The
-quality-first 4/1 setting was visually close to the 4/4 control in sampled
-frames, while 2/1 was somewhat softer. Full-speed motion/audio review was
-incomplete. The 2/1 results are preserved as performance evidence only: visual
-quality and temporal consistency were not sufficiently validated across
-diverse scenes, so 2/1 is experimental and no quality equivalence to 4/1 is
-claimed.
+The earlier December 13 rows for jobs 2520–2530 used **four Steppe spatial
+steps**, not one. Those rows must not be presented as direct 4/1 evidence.
+Later matched rows recorded 4/1 and 2/1 configurations:
 
-## Limitations
+| Job | Configuration | Active wall | H3 | Steppe | Receipt |
+|---:|---|---:|---:|---:|---|
+| 2541 | walking, recommended 4/1 | 107.25 s | 47.51 s | 4.45 s | `bridgeq-630de1cb28f34a98abea45bbbe0c86a6` |
+| 2543 | walking, experimental 2/1 | 86.40 s | 24.91 s | 4.26 s | `bridgeq-84317bddd42e4bdbabeed5252b1cdc84` |
+| 2544 | water, recommended 4/1 | 132.94 s | 51.239 s | 5.538 s | `bridgeq-f993181d8e2f4fa1b13ee77f0a9f4ad2` |
+| 2545 | water, experimental 2/1 | 106.66 s | 26.555 s | 5.438 s | `bridgeq-d92ee3cb71b64f0e8529d31a69a6a7df` |
+| 2546 | grinder, recommended 4/1 | 136.52 s | 61.412 s | 5.596 s | `bridgeq-499cffa1164445d286a23dd3b735c2d2` |
+| 2547 | grinder, experimental 2/1 | 104.29 s | 30.786 s | 5.716 s | `bridgeq-fa52972d78d8442abb29b7b2c574a6e8` |
 
-- Results are short-clip measurements on one RTX 3080 and do not establish
-  performance for 8 GB cards.
-- Peak VRAM values are observed telemetry, not a guaranteed minimum.
-- RTX 3080 is close to the 10 GB ceiling at these dimensions; automatic tiling
-  and CPU offload behavior may vary with ComfyUI, PyTorch, and node revisions.
-- The 2/1 preset is an experimental speed configuration; quality degradation
-  must be reviewed per scene.
-- Steppe model-load, cache, and warm-state effects were not fully isolated in
-  every receipt.
-- No 8 GB recommendation is tested. Smaller dimensions and `tiled` mode may be
-  reasonable starting points, but they are untested recommendations only.
-- System RAM and GPU telemetry are environment-dependent; junction temperature
-  was unavailable.
+The source record also contains a separate 4/4 cohort, including jobs 2527
+and 2528 with the filtered Acc8 LoRA. That cohort is retained as historical
+evidence only. It is not the graph exported here.
 
+## Interpretation
+
+The 4/1 configuration is the intended quality-first release preset, subject to
+independent runtime validation. The 2/1 configuration is explicitly
+experimental: it was faster, but sampled-frame review found softness and
+temporal consistency was not validated across diverse scenes. No claim of
+quality equivalence is made.
+
+The benchmark receipts and exported graph differ in one important respect:
+the private 4/4 cohort used the filtered Acc8 LoRA, while the public exports
+use no LoRA. The Acc8 files are not included and cannot be silently inferred
+from these workflows.
+
+## Resource limitations
+
+The reference runs approached the RTX 3080 10 GB VRAM ceiling. Peak VRAM,
+system RAM, cache state, ComfyUI revision, and node revisions can change
+results. Full-speed motion/audio review and independent standalone runtime
+validation remain outstanding.

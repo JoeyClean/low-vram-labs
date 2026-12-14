@@ -11,3 +11,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Private release-review material; never publish.
+release-private/
+

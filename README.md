@@ -1,5 +1,7 @@
 # Abusive Labs
 
+Repository: [JoeyClean/low-vram-labs](https://github.com/JoeyClean/low-vram-labs)
+
 Public, standalone ComfyUI workflow exports for reproducible H3 Tiny video
 experiments. The initial release focuses on H3 Tiny W4A8 with Steppe latent
 upscaling.
@@ -30,22 +32,22 @@ use the matching API graph under [`workflows/api`](workflows/api). The 2/1
 files are isolated under [`workflows/experimental`](workflows/experimental)
 and must be treated as experimental.
 
-## Important limitation
+## Important limitations
 
-The H3 Tiny W4A8 checkpoint is an approved local/authorized asset, but its
-public download location was not verified in the source records used for this
-export. The workflows therefore cannot run independently until that checkpoint
-and the other required H3 assets are obtained from an authorized distribution.
-See [installation](docs/INSTALL.md) for the complete dependency matrix.
+Exact upstream sources and observed hashes are recorded in
+[DEPENDENCIES.md](docs/DEPENDENCIES.md). The workflows still require the user
+to obtain the model files under the applicable licenses. The KJNodes revision
+is not yet pinned, the filtered Acc8 benchmark LoRA is intentionally omitted,
+and this package has not been independently validated in a clean runtime.
+See [installation](docs/INSTALL.md) for the setup and release gates.
 
 ## Publication and license gate
 
-The official MiniMax H3 Community License currently excludes the United States,
-the European Union, the United Kingdom, and South Korea from its applicable
-territory. This local preparation was not published. Obtain written
-authorization through the [MiniMax H3 license request form](https://platform.minimax.io/h3-license)
-before publishing H3 workflows, model references, or H3-derived benchmark
-outputs from an excluded territory.
+The official MiniMax H3 Community License has territorial and use restrictions.
+Individual written authorization received on December 3, 2026 is recorded in
+the private licensing assessment, but it does not automatically authorize
+downstream users or unrestricted redistribution. Review the applicable
+upstream license and authorization before publication.
 
 ## Evidence
 

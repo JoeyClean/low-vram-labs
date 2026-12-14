@@ -1,76 +1,87 @@
 # Installation
 
-These instructions assume a normal ComfyUI installation. They do not require
-AI-GPU-Bridge, VideoFactory, MCP, Bridge credentials, or private filesystem
-paths.
+Repository: [JoeyClean/low-vram-labs](https://github.com/JoeyClean/low-vram-labs)
 
-## 1. Install ComfyUI
+This package contains sanitized ComfyUI workflow exports and CPU-side
+reproducibility tools. It does not contain weights, private assets, Bridge
+code, credentials, or production configuration.
 
-Install ComfyUI using its [official repository](https://github.com/comfyanonymous/ComfyUI)
-and start it once so the `input`, `models`, and `custom_nodes` directories are
-created.
+## 1. ComfyUI and nodes
 
-## 2. Install required custom nodes
+Install ComfyUI from its [official repository](https://github.com/comfyanonymous/ComfyUI).
+The reference environment used ComfyUI `v0.39.2`, commit
+`3c1b7a17fdf239d35ce98cc777756f572d089795`.
 
-Install the exact Steppe node revision used for the validated configuration:
+Install and pin:
 
 ```text
-Repository: https://github.com/TensorForger/ComfyUI-Steppe
-Revision: 42e290d3c7d11fe8fec4f3a74e5493027f5e7542 (v1.4.1)
-License: MIT
+https://github.com/TensorForger/ComfyUI-Steppe
+42e290d3c7d11fe8fec4f3a74e5493027f5e7542 (v1.4.1, MIT)
+
+https://github.com/nicolab28/ComfyUI-ClipProj
+c01ba8fb8f41b4f2094dbd0b185cdc238fb6134c (v0.1.13, MIT)
 ```
 
-The H3 graph also requires the MiniMax H3 ComfyUI nodes that provide
-`MiniMaxH3ReferenceToVideo`, `MiniMaxH3SigmaShift`,
-`MiniMaxH3MemoryEfficientSageAttentionPatch`, `PathchSageAttentionKJ`,
-`LTXVSeparateAVLatent`, `VAEDecodeAudio`, and `CreateVideo`. Their exact
-source/revision was not captured as a redistributable dependency in the
-benchmark receipt. Verify these node names are present before running.
+The exported graph also uses `PathchSageAttentionKJ` and
+`MiniMaxH3MemoryEfficientSageAttentionPatch` from KJNodes. The reference
+installation did not preserve a KJNodes Git commit; publication is blocked
+until that dependency is pinned. KJNodes is GPL-3.0.
 
-## 3. Download model files
+The H3 nodes (`MiniMaxH3ReferenceToVideo`, `MiniMaxH3SigmaShift`, and related
+native nodes) are provided by ComfyUI core in the reference build. They are not
+bundled here.
 
-Place files in the standard ComfyUI model folders. Do not commit weights to
-this repository.
+## 2. Model files
 
-| File | Purpose | Source / status |
-|---|---|---|
-| `Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_w4a8_mixed.safetensors` | H3 Tiny W4A8 checkpoint | Approved asset; a public authorized URL was not verified in the source records. Obtain from the authorized distributor. |
-| `qwen3vl_4b_fp8_scaled.safetensors` | Qwen3VL 4B FP8 encoder | Existing H3 asset; obtain from the authorized H3 distribution. |
-| `mmh3-4b-ClipProj-v3.1.safetensors` | H3 4B projection | Existing H3 asset; obtain from the authorized H3 distribution. |
-| `minimax_h3_video_vae_int8_convrot.safetensors` | INT8 ConvRot video VAE | Existing H3 asset; obtain from the authorized H3 distribution. |
-| `minimax_h3_audio_vae_fp32.safetensors` | H3 audio VAE | Existing H3 asset; obtain from the authorized H3 distribution. |
-| `steppe_h3_video_259M_4step.safetensors` | Steppe H3 latent upscaler | [TensorForger/Steppe-H3-Video](https://huggingface.co/TensorForger/Steppe-H3-Video); SHA-256 `1CF8F2460B16106A50D7D87D0640BC1F5E0C6A74612CE6E9A2F11DADA689D31C`; MiniMax H3 Community License. |
+Use the exact filenames, folders, hashes, sources, and license notes in
+[`DEPENDENCIES.md`](DEPENDENCIES.md). Download only from sources for which you
+have authorization. Do not redistribute the H3 Tiny derivative, H3 VAEs,
+Steppe model, or any derived LoRA without confirming the applicable terms.
 
-The Steppe node can download its model on first use, but verify the hash before
-relying on it. Review every H3 model's original license before redistribution
-or commercial use.
+Required folders are:
 
-The official H3 source is [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)
-and its [Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE).
-An exact-name community mirror for the Tiny W4A8 file was located at
-[OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion](https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion),
-but its provenance and redistribution authorization were not independently
-verified; do not treat it as an approved source. The exact scaled Qwen3VL,
-ClipProj, and INT8 ConvRot artifacts also require an authorized H3 distribution.
+```text
+ComfyUI/models/diffusion_models/
+ComfyUI/models/text_encoders/
+ComfyUI/models/clip_projections/
+ComfyUI/models/vae/
+ComfyUI/models/latent_upscale_models/
+```
 
-The official license names the United States, European Union, United Kingdom,
-and South Korea as excluded territories. If operating in one of them, stop at
-the local preparation stage and obtain authorization using the
-[license request form](https://platform.minimax.io/h3-license). This repository
-does not host H3 weights or benchmark media.
+The audio VAE is required because the H3 graph exports native audiovisual
+latents and creates a video with audio, even though Steppe operates only on
+the separated video latent.
 
-## 4. Add a reference image
+## 3. Load a workflow
 
-Copy a permitted image to ComfyUI's `input` folder and rename it
-`reference_image.png`, or edit the `LoadImage` node after opening the workflow.
-The public exports intentionally contain only this placeholder filename.
+1. Copy `reference_image.png` into ComfyUI's `input` directory, or change the
+   `LoadImage` node to a permitted local filename.
+2. Open `workflows/ui/h3-tiny-steppe-quality-4x1.json` in the ComfyUI UI.
+3. Confirm every node is present and every model selector resolves.
+4. Queue a short CPU/schema check or a separately authorized test before
+   attempting a GPU render.
 
-## 5. Load and validate
+The API equivalent is `workflows/api/h3-tiny-steppe-quality-4x1.json`.
+The experimental `workflows/experimental/*-fast-2x1.json` files use two H3
+steps and one Steppe step. They are not quality-equivalent to the recommended
+configuration.
 
-Open the recommended 4/1 file from `workflows/ui` in ComfyUI. The 2/1 files
-under `workflows/experimental` are not general-production recommendations.
-Confirm that all nodes are found,
-all model selectors resolve, and the reference image is connected before
-queueing. Start with a short clip and inspect full-speed video and audio; the
-fast preset is not claimed to be quality-equivalent to the quality preset.
+## 4. Graph contract
 
+The recommended release graph is H3 Tiny at four H3 steps followed by one
+spatial Steppe pass. Steppe temporal upscaling is disabled. Audio bypasses the
+latent upscaler and is combined after the video latent is decoded.
+
+The H3 sampler uses `res_multistep` and `simple`; the Steppe distilled model
+uses one configured step in this release graph. The upstream Steppe guide
+supports one to four steps, but the December benchmark contains both one-step
+and four-step Steppe cohorts. Do not treat those cohorts as equivalent.
+
+## 5. Filtering the private Acc8 experiment
+
+The benchmark-only filtered Acc8 LoRA is intentionally not shipped. If you
+have independent authorization for both source and derived files, run the
+CPU-only verifier/reconstructor in
+[`tools/filter_acc8_lora.py`](../tools/filter_acc8_lora.py). It expects the
+original 528-tensor file and an expected 428-tensor filtered file and removes
+only the 100 incompatible AdaLN tensors.
