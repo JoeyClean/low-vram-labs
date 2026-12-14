@@ -24,9 +24,9 @@ c01ba8fb8f41b4f2094dbd0b185cdc238fb6134c (v0.1.13, MIT)
 
 The exported graph also uses `PathchSageAttentionKJ` and
 `MiniMaxH3MemoryEfficientSageAttentionPatch` from KJNodes. The reference
-installation is compatible with KJNodes v1.5.0; its relevant local source
-hash is recorded in `DEPENDENCIES.md`. Publication should still pin the
-upstream KJNodes commit. KJNodes is GPL-3.0.
+installation is compatible with KJNodes v1.5.0 at commit
+`092ddd7353ecd6ceb31430a79118567f7b97f494`; its relevant local source
+hash is recorded in `DEPENDENCIES.md`. KJNodes is GPL-3.0.
 
 The H3 nodes (`MiniMaxH3ReferenceToVideo`, `MiniMaxH3SigmaShift`, and related
 native nodes) are provided by ComfyUI core in the reference build. They are not

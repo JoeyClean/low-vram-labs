@@ -3,12 +3,22 @@
 This is a CPU/schema plan only. It does not claim that the workflows have
 passed an independent GPU runtime test.
 
+The local preflight command is:
+
+```text
+python tools/validate_standalone.py --comfy-root <clean-ComfyUI-root>
+```
+
+It verifies model hashes, required source files, graph classes, selectors,
+step counts, and the absence of Bridge dependency. It does not start ComfyUI
+or perform generation.
+
 ## Recommended 4/1 workflow
 
 1. Create a clean ComfyUI checkout using the documented reference version or
    a separately recorded compatible version.
-2. Install the pinned Steppe and ClipProj revisions. Install the verified
-   KJNodes v1.5.0 package, recording its upstream commit before release.
+2. Install the pinned Steppe, ClipProj, and KJNodes revisions from
+   `DEPENDENCIES.md`.
 3. Place the six required model files in the documented ComfyUI folders and
    verify each SHA-256 before starting ComfyUI.
 4. Load `workflows/ui/h3-tiny-steppe-quality-4x1.json`.

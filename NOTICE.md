@@ -3,6 +3,7 @@
 The workflow exports, documentation, and release tooling in this repository
 are MIT-licensed under [`LICENSE`](LICENSE). Third-party nodes and model files
 are not relicensed by this repository.
+See [`docs/LICENSING.md`](docs/LICENSING.md) for the precise release scope.
 
 - [ComfyUI](https://github.com/comfyanonymous/ComfyUI) is Apache-2.0.
 - [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) is MIT.

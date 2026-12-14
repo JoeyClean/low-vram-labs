@@ -27,7 +27,7 @@ separate authorization.
 | ComfyUI core, including native H3 nodes | H3 graph | `v0.39.2`, `3c1b7a17fdf239d35ce98cc777756f572d089795` | Apache-2.0 | Pinned locally |
 | [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) | Steppe nodes | `42e290d3c7d11fe8fec4f3a74e5493027f5e7542`, v1.4.1 | MIT | Pinned locally |
 | [ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj) | `ClipProjApply` | `c01ba8fb8f41b4f2094dbd0b185cdc238fb6134c`, v0.1.13 | MIT | Pinned locally |
-| [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) | `PathchSageAttentionKJ` and H3 memory patch | Verified compatible package v1.5.0; `nodes/ltxv_nodes.py` SHA-256 `11286583c56e653dbd57f5e8eda6902c84b759f16b359b3bf0c895b43e6b5364`; Git revision unavailable | GPL-3.0 | Compatible locally; immutable source pin remains recommended |
+| [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) | `PathchSageAttentionKJ` and H3 memory patch | v1.5.0, commit `092ddd7353ecd6ceb31430a79118567f7b97f494`; `nodes/ltxv_nodes.py` SHA-256 `11286583c56e653dbd57f5e8eda6902c84b759f16b359b3bf0c895b43e6b5364` | GPL-3.0 | Pinned by source match |
 
 The `MiniMaxH3ReferenceToVideo`, `MiniMaxH3SigmaShift`, `LTXVSeparateAVLatent`,
 `VAEDecodeAudio`, and `CreateVideo` classes are supplied by ComfyUI core or
