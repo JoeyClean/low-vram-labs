@@ -14,7 +14,7 @@ from pathlib import Path
 def sanitize(api: dict, h3_steps: int, steppe_steps: int) -> dict:
     graph = copy.deepcopy(api["document"])
     graph["8"]["inputs"]["image"] = "reference_image.png"
-    graph["92"]["inputs"]["filename_prefix"] = "abusive_labs/h3_tiny_steppe"
+    graph["92"]["inputs"]["filename_prefix"] = "low_vram_labs/h3_tiny_steppe"
     graph["144"]["inputs"]["value"] = h3_steps
     graph["202"]["inputs"]["steps"] = steppe_steps
     graph["146"]["inputs"]["value"] = False
@@ -26,7 +26,7 @@ def sanitize(api: dict, h3_steps: int, steppe_steps: int) -> dict:
         "version": 1,
         "document": graph,
         "metadata": {
-            "workflow": "Abusive Labs H3 Tiny + Steppe",
+            "workflow": "Low-VRAM Labs H3 Tiny + Steppe",
             "h3_steps": h3_steps,
             "steppe_steps": steppe_steps,
             "source_revision": "r20261213T165546-b667af67bd",

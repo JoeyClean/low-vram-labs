@@ -1110,7 +1110,7 @@
       "properties": {},
       "widgets_values": [
         "auto",
-        "abusive_labs/h3_tiny_steppe",
+        "low_vram_labs/h3_tiny_steppe",
         "auto"
       ]
     },

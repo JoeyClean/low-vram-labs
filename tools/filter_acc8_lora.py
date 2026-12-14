@@ -21,7 +21,8 @@ REMOVED_NAMES = {
 
 
 def payload_hash(value) -> str:
-    return hashlib.sha256(value.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    raw = value.detach().cpu().contiguous().view(__import__("torch").uint8).numpy().tobytes()
+    return hashlib.sha256(raw).hexdigest()
 
 
 def inventory(path: Path) -> dict[str, str]:

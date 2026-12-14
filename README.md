@@ -1,4 +1,4 @@
-# Abusive Labs
+# Low-VRAM Labs
 
 Repository: [JoeyClean/low-vram-labs](https://github.com/JoeyClean/low-vram-labs)
 
@@ -40,6 +40,8 @@ to obtain the model files under the applicable licenses. The KJNodes revision
 is not yet pinned, the filtered Acc8 benchmark LoRA is intentionally omitted,
 and this package has not been independently validated in a clean runtime.
 See [installation](docs/INSTALL.md) for the setup and release gates.
+The standalone CPU/schema validation sequence is in
+[VALIDATION.md](docs/VALIDATION.md).
 
 ## Publication and license gate
 
